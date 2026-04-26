@@ -1,1 +1,7 @@
 venv
+specialist/RAGS/diagnosticianRag/diagnosisdataset/chunk_df.parquet
+specialist/RAGS/diagnosticianRag/diagnosisdataset/diagnoseContext.bin
+specialist/RAGS/diagnosticianRag/diagnosisdataset/pmc_patients.parquet
+specialist/RAGS/prescriberRag/prescriptiondataset/prescriber_chunks.parquet
+specialist/RAGS/prescriberRag/prescriptiondataset/prescriberContext.bin
+specialist/RAGS/prescriberRag/prescriptiondataset/prescriptions.parquet

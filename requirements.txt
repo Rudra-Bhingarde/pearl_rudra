@@ -1,3 +1,22 @@
 langchain
+langchain-community
+langchain_text_splitters
+langchain_chroma
+sentence-transformers
 langchain-ollama
 ollama
+datasets
+pandas
+pyarrow
+ipykernel
+numpy
+datasets
+
+# Correct CUDA index (use cu121)
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch
+torchvision
+torchaudio
+
+# FAISS (pip version, avoids conda conflict)
+faiss-cpu
