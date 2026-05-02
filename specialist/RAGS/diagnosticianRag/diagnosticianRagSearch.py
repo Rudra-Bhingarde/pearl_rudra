@@ -9,7 +9,7 @@ Diagnosis_Index = faiss.read_index('specialist/RAGS/diagnosticianRag/diagnosisda
 Diagnosis_chunk = pd.read_parquet('specialist/RAGS/diagnosticianRag/diagnosisdataset/chunk_df.parquet')
 print("completed the initializing of Assets.")
 
-def diagnosisQueryContextRag(query,k=5):
+def diagnosisQueryContextRag(query,k=10):
     """
     Internally encodes the query, searches the pre-loaded .bin index,
     and returns a single formatted context string for the LLM.
