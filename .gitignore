@@ -5,3 +5,6 @@ specialist/RAGS/diagnosticianRag/diagnosisdataset/pmc_patients.parquet
 specialist/RAGS/prescriberRag/prescriptiondataset/prescriber_chunks.parquet
 specialist/RAGS/prescriberRag/prescriptiondataset/prescriberContext.bin
 specialist/RAGS/prescriberRag/prescriptiondataset/prescriptions.parquet
+specialist/RAGS/sideeffectanalyserRag/sideeffectanalysisdataset/side_effect_chunks.parquet
+specialist/RAGS/sideeffectanalyserRag/sideeffectanalysisdataset/sideEffectContext.bin
+specialist/RAGS/sideeffectanalyserRag/sideeffectanalysisdataset/medicine_dataset.csv
