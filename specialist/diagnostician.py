@@ -1,8 +1,6 @@
-from langchain_ollama import OllamaLLM
-
 from specialist.RAGS.diagnosticianRag.diagnosticianRagSearch import diagnosisQueryContextRag
-def diagnose(symptoms):
-    diagnostician = OllamaLLM(model="gemma3:4b")
+
+def diagnose(symptoms,ST_Model,LLM):
     prompt = f'''You are a diagnostic assistant. Your goal is to analyze symptoms and provide a 
         list of potential diagnoses based on medical probability. 
 
@@ -14,9 +12,9 @@ def diagnose(symptoms):
         5. Use concise, professional medical terminology,  as well as give their generic names which are used in day to day life as well.
         6. add cronological numbering.
         Current Patient Sysmptoms: {symptoms}
-        Context from RAG (not the same patient so don't completely rely on the following data thing for yourself logically): {diagnosisQueryContextRag(symptoms,10)}
+        Context from RAG (not the same patient so don't completely rely on the following data thing for yourself logically): {diagnosisQueryContextRag(symptoms,ST_Model=ST_Model,k=10)}
         '''
-    response = diagnostician.invoke(prompt)
+    response = LLM.invoke(prompt)
     return response
 
 # Context from RAG (not the same patient so don't completely rely on the data following data thing for your self logically): {diagnosisQueryContextRag(symptoms,10)}

@@ -1,8 +1,7 @@
-from langchain_ollama import OllamaLLM
 # Import the retriever we created in the previous step
 from specialist.RAGS.sideeffectanalyserRag.sideEffectRagSearch import SideEffectQuerySearch
 
-def analyze_side_effects(patient_data):
+def analyze_side_effects(patient_data,ST_Model,LLM):
     """
     Analyzes a patient's symptoms against their current prescriptions and allergies
     to identify potential adverse drug reactions (ADRs).
@@ -11,11 +10,10 @@ def analyze_side_effects(patient_data):
     "Symptoms: [symptoms], Prescriptions: [drugs], Allergies: [allergies]"
     """
     # Using Gemma 3 for the analysis
-    analyzer = OllamaLLM(model="gemma3:4b")
     
     # Retrieve clinical side-effect context based on the patient's current drugs and symptoms
     # k=5 is usually sufficient for focused side-effect analysis
-    context = SideEffectQuerySearch(patient_data, k=10)
+    context = SideEffectQuerySearch(patient_data,ST_Model=ST_Model, k=10)
     
     prompt = f'''
     ### ROLE
@@ -49,5 +47,5 @@ def analyze_side_effects(patient_data):
     ### ANALYSIS REPORT
     '''
     
-    response = analyzer.invoke(prompt)
+    response = LLM.invoke(prompt)
     return response

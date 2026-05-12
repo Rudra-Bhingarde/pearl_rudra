@@ -1,13 +1,12 @@
 import pandas as pd
 import faiss
-from sentence_transformers import SentenceTransformer
 
-Prescriber_Model = SentenceTransformer('all-MiniLM-L6-v2',device='cuda')
+#Prescriber_Model = SentenceTransformer('all-MiniLM-L6-v2',device='cuda')
 Prescriber_Index = faiss.read_index('specialist/RAGS/prescriberRag/prescriptiondataset/prescriberContext.bin')
 Prescriber_Chunk = pd.read_parquet('specialist/RAGS/prescriberRag/prescriptiondataset/prescriber_chunks.parquet')
 
-def prescriberQueryContextRag(query,k=10):
-    query_vec = Prescriber_Model.encode([query]).astype('float32')
+def prescriberQueryContextRag(query, ST_Model ,k=10):
+    query_vec = ST_Model.encode([query]).astype('float32')
 
     distance, indices = Prescriber_Index.search(query_vec,k)
     context_list=[]

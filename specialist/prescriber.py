@@ -1,15 +1,13 @@
-from langchain_ollama import OllamaLLM
 from specialist.RAGS.prescriberRag.pescriberRagSearch import prescriberQueryContextRag
 
-def prescribe(diagnosis):
+def prescribe(diagnosis,ST_Model,LLM):
     """
     Takes the output from the diagnostician, retrieves treatment context,
     and generates a recovery/prescription plan.
     """
-    prescriber = OllamaLLM(model="gemma3:4b")
     
     # We use the diagnoses list as the query for the RAG to find relevant treatments
-    context = prescriberQueryContextRag(diagnosis, k=10)
+    context = prescriberQueryContextRag(diagnosis,ST_Model=ST_Model, k=10)
     
     prompt = f'''You are a medical prescriber and recovery specialist. Your goal is to provide 
     a highly professional recovery plan based on the following suspected conditions.
@@ -32,5 +30,5 @@ def prescribe(diagnosis):
     Context from RAG (not the same patient so don't completely rely on the data following data thing for your self logically):{context}
     '''
     
-    response = prescriber.invoke(prompt)
+    response = LLM.invoke(prompt)
     return response

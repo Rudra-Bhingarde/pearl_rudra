@@ -1,21 +1,20 @@
 import pandas as pd
 import numpy as np
 import faiss
-from sentence_transformers import SentenceTransformer
 
 print("Initializing Pearl Global Assets...")
-Diagnosis_Model = SentenceTransformer('all-MiniLM-L6-v2', device='cuda')
+
 Diagnosis_Index = faiss.read_index('specialist/RAGS/diagnosticianRag/diagnosisdataset/diagnoseContext.bin')
 Diagnosis_chunk = pd.read_parquet('specialist/RAGS/diagnosticianRag/diagnosisdataset/chunk_df.parquet')
 print("completed the initializing of Assets.")
 
-def diagnosisQueryContextRag(query,k=10):
+def diagnosisQueryContextRag(query,ST_Model,k=10):
     """
     Internally encodes the query, searches the pre-loaded .bin index,
     and returns a single formatted context string for the LLM.
     """
 
-    query_vector = Diagnosis_Model.encode([query]).astype('float32')
+    query_vector = ST_Model.encode([query]).astype('float32')
 
     distances, indices = Diagnosis_Index.search(query_vector,k)
     context_outputs = []
